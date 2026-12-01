@@ -1482,14 +1482,10 @@ async def api_config_import(request: Request, login: Any = Depends(requireLogin)
             )
         except ConfigValidationError as exc:
             return JSONResponse({"status": "error", "message": str(exc)}, status_code=400)
-        if "channels" in body and (not isinstance(body["channels"], list) or any(not isinstance(ch, dict) for ch in body["channels"])):
-            return JSONResponse({"status": "error", "message": "channels: 채널 객체 목록이 필요합니다."}, status_code=400)
-        if "channels" in body:
-            ids = [item.get("id") for item in body["channels"]]
-            if any(not isinstance(identifier, str) or not identifier.strip() for identifier in ids) or len(ids) != len(set(ids)):
-                return JSONResponse({"status": "error", "message": "Channels require unique, nonempty IDs."}, status_code=400)
-        if "telegram" in body and (not isinstance(body["telegram"], dict) or any(not isinstance(value, str) for value in body["telegram"].values())):
-            return JSONResponse({"status": "error", "message": "telegram: JSON 객체가 필요합니다."}, status_code=400)
+        from lar_app.backup_validation import validate_restore_sections
+        section_error = validate_restore_sections(body)
+        if section_error:
+            return JSONResponse({"status": "error", "message": section_error}, status_code=400)
         saveConfig(restored_config)
         request.app.state.config = loadConfig()
 
