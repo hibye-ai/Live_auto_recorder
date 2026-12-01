@@ -236,7 +236,7 @@ body.page-recording #sys-dashboard { display: grid !important; grid-template-col
 body.page-recording #sys-dashboard > .row-main, body.page-recording #sys-dashboard > #disk-row-1 { display: contents !important; }
 body.page-recording #disk-row-2, body.page-index #disk-row-1, body.page-index #disk-row-2 { display: none !important; }
 body.page-recording #disk-row-1 .tile.disk:not(.lar-primary-storage) { display: none !important; }
-body.page-recording #sys-dashboard .tile { min-width: 0 !important; min-height: 122px !important; padding: 16px !important; border-radius: 15px !important; box-shadow: none !important; }
+body.page-recording #sys-dashboard .tile { min-width: 0 !important; min-height: 122px !important; padding: 16px !important; border-radius: 15px !important; }
 body.page-recording #sys-dashboard .tile:hover { transform: none !important; box-shadow: var(--lar-shadow) !important; }
 body.page-recording #sys-dashboard .tile-head { margin-bottom: 10px !important; }
 body.page-recording #sys-dashboard .tile-title { color: var(--lar-text) !important; font-size: 12px !important; }
