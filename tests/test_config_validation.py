@@ -285,6 +285,21 @@ class LegacyConfigImportTest(unittest.IsolatedAsyncioTestCase):
         self.channels_saved.assert_not_called()
         self.telegram_saved.assert_not_called()
 
+    async def test_import_reports_section_errors_before_any_write(self):
+        cases = [
+            ({"channels": [None], "telegram": []}, "channels: 채널 객체 목록이 필요합니다."),
+            ({"channels": [{"id": "x"}, {"id": "x"}]}, "Channels require unique, nonempty IDs."),
+            ({"telegram": {"token": None}}, "telegram: JSON 객체가 필요합니다."),
+        ]
+        for sections, message in cases:
+            with self.subTest(sections=sections):
+                response = await self.client.post("/api/config_import", json={"config": {}, **sections})
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(response.json(), {"status": "error", "message": message})
+                self.saved.assert_not_called()
+                self.channels_saved.assert_not_called()
+                self.telegram_saved.assert_not_called()
+
     async def test_legacy_telegram_handler_does_not_echo_credentials(self):
         # This legacy route is currently registered before the extracted router.
         self.current['telegram_enabled'] = True
